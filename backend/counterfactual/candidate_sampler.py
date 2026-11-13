@@ -5,16 +5,16 @@ from typing import Any
 
 import pandas as pd
 
+from backend.domain_config import DOMAIN_DATASETS, normalize_domain
+
 
 DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data"))
 
 
 class CandidateSampler:
     DATA_FILES = {
-        "Student": os.path.join(DATA_DIR, "student", "student-mat.csv"),
-        "Software": os.path.join(DATA_DIR, "software", "Mozilla.csv"),
-        "Jobs": os.path.join(DATA_DIR, "jobs", "ai_resume_screening.csv"),
-        "Projects": os.path.join(DATA_DIR, "projects", "Project Management Dataset.csv"),
+        domain: os.path.join(DATA_DIR, *parts)
+        for domain, parts in DOMAIN_DATASETS.items()
     }
     COLUMN_NAMES = {
         "Student": {"absences": "absences", "studytime": "studytime"},
@@ -31,17 +31,11 @@ class CandidateSampler:
             "Phase": "Phase",
         },
     }
-    DOMAIN_NAMES = {name.lower(): name for name in DATA_FILES}
 
     def __init__(self):
         self.cache: dict[str, pd.DataFrame] = {}
 
-    @classmethod
-    def normalize_domain(cls, domain: str) -> str:
-        value = cls.DOMAIN_NAMES.get(str(domain).strip().lower())
-        if value is None:
-            raise ValueError(f"Unsupported domain: {domain}")
-        return value
+    normalize_domain = staticmethod(normalize_domain)
 
     def _load_data(self, domain: str) -> pd.DataFrame:
         domain = self.normalize_domain(domain)

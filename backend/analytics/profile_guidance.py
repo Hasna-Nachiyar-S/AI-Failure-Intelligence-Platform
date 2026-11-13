@@ -2,22 +2,16 @@
 
 from typing import Any
 
+from backend.domain_config import normalize_domain
+from backend.counterfactual.constraint_engine import DomainConstraintEngine
+
 
 class ProfileGuidanceEngine:
     actionable_features = {
-        "Student": ["absences", "studytime"],
-        "Software": ["pr", "cl", "rp", "os", "bs", "bsr"],
-        "Jobs": ["skills_match_score", "project_count", "resume_length", "github_activity"],
-        "Projects": ["Project_Cost", "Project_Benefit", "Completion", "Complexity", "Phase"],
+        domain: list(config["actionable"])
+        for domain, config in DomainConstraintEngine.CONFIG.items()
     }
-    domain_names = {name.lower(): name for name in actionable_features}
-
-    @classmethod
-    def normalize_domain(cls, domain: str) -> str:
-        value = cls.domain_names.get(str(domain).strip().lower())
-        if value is None:
-            raise ValueError(f"Unsupported domain: {domain}")
-        return value
+    normalize_domain = staticmethod(normalize_domain)
 
     def rank_features(
         self, domain: str, current_data: dict[str, Any], profile: dict[str, Any]

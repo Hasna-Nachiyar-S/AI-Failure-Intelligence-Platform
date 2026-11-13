@@ -24,6 +24,13 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
+from backend.domain_config import DOMAIN_DATASETS, normalize_domain
+
+PROJECT_DATA_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "..", "data")
+)
+
+
 class FailureProfileAnalyzer:
 
     # Project paths
@@ -36,35 +43,11 @@ class FailureProfileAnalyzer:
         )
     )
 
-    DATA_DIR = os.path.join(
-        BASE_DIR,
-        "data"
-    )
+    DATA_DIR = PROJECT_DATA_DIR
 
     DATA_FILES = {
-        "Student": os.path.join(
-            DATA_DIR,
-            "student",
-            "student-mat.csv"
-        ),
-
-        "Software": os.path.join(
-            DATA_DIR,
-            "software",
-            "Mozilla.csv"
-        ),
-
-        "Jobs": os.path.join(
-            DATA_DIR,
-            "jobs",
-            "ai_resume_screening.csv"
-        ),
-
-        "Projects": os.path.join(
-            DATA_DIR,
-            "projects",
-            "Project Management Dataset.csv"
-        ),
+        domain: os.path.join(PROJECT_DATA_DIR, *parts)
+        for domain, parts in DOMAIN_DATASETS.items()
     }
 
     # Features used for clustering
@@ -146,29 +129,7 @@ class FailureProfileAnalyzer:
 
     # Domain normalization
 
-    def normalize_domain(
-        self,
-        domain: str
-    ) -> str:
-
-        mapping = {
-            "student": "Student",
-            "software": "Software",
-            "jobs": "Jobs",
-            "projects": "Projects",
-        }
-
-        value = str(
-            domain
-        ).strip().lower()
-
-        if value not in mapping:
-
-            raise ValueError(
-                f"Unsupported domain: {domain}"
-            )
-
-        return mapping[value]
+    normalize_domain = staticmethod(normalize_domain)
 
     # Load dataset
 

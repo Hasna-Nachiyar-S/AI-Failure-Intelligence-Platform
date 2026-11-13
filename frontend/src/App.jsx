@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import DomainFields from "./components/DomainFields";
+import AnalysisDetail from "./components/AnalysisDetail";
+import { BarChart, DonutChart, HorizontalProbabilities, LineChart } from "./components/Charts";
+import { ChartPanel, Empty, Field, HistoryRow, Stat, Topbar } from "./components/Shared";
 import { DOMAINS, WHAT_IF_OPTIONS } from "./config/domains";
 import { api } from "./lib/api";
 
@@ -9,6 +12,12 @@ const emptyResults = () => ({
   counterfactual: null,
   whatIf: null,
 });
+
+const toTrendData = (items) =>
+  [...items].reverse().map((item) => ({
+    label: new Date(item.created_at).toLocaleDateString(),
+    probability: Number(item.probability || 0),
+  }));
 
 function App() {
   const [screen, setScreen] = useState("loading");
@@ -328,12 +337,7 @@ function App() {
         dashboard?.domain_breakdown?.find((item) => item.domain === name)
           ?.count || 0,
     }));
-    const trend = [...(dashboard?.recent_analyses || [])]
-      .reverse()
-      .map((item) => ({
-        label: new Date(item.created_at).toLocaleDateString(),
-        probability: Number(item.probability || 0),
-      }));
+    const trend = toTrendData(dashboard?.recent_analyses || []);
     return (
       <div className="shell">
         <Topbar
@@ -457,11 +461,7 @@ function App() {
       historyFilter === "All"
         ? history
         : history.filter((item) => item.domain === historyFilter);
-    const ordered = [...history].reverse();
-    const trend = ordered.map((item) => ({
-      label: new Date(item.created_at).toLocaleDateString(),
-      probability: Number(item.probability || 0),
-    }));
+    const trend = toTrendData(history);
     const comparison = DOMAINS.map((name) => {
       const rows = history.filter(
         (item) => item.domain === name && item.probability != null,
@@ -884,336 +884,6 @@ function App() {
           </section>
         </div>
       </main>
-    </div>
-  );
-}
-
-function Field({ label, children }) {
-  return (
-    <label className="field">
-      <span>{label}</span>
-      {children}
-    </label>
-  );
-}
-
-function Topbar({ user, onDashboard, onAnalyze, onHistory, onLogout, active }) {
-  return (
-    <header className="topbar">
-      <button className="brand-btn" onClick={onDashboard}>
-        <span className="brand-mark small">AI</span>
-        <span>
-          <strong>Failure Intelligence</strong>
-          <small>Decision support</small>
-        </span>
-      </button>
-      <nav>
-        <button
-          className={active === "dashboard" ? "active" : ""}
-          onClick={onDashboard}
-        >
-          Dashboard
-        </button>
-        <button
-          className={active === "analyze" ? "active" : ""}
-          onClick={onAnalyze}
-        >
-          New analysis
-        </button>
-        <button
-          className={active === "history" ? "active" : ""}
-          onClick={onHistory}
-        >
-          History
-        </button>
-      </nav>
-      <div className="account">
-        <span>{user?.full_name}</span>
-        <button onClick={onLogout}>Log out</button>
-      </div>
-    </header>
-  );
-}
-
-function Stat({ title, value, detail }) {
-  return (
-    <div className="stat-card">
-      <span>{title}</span>
-      <strong>{value}</strong>
-      <small>{detail}</small>
-    </div>
-  );
-}
-
-function HistoryRow({ item, detailed = false, onOpen }) {
-  return (
-    <button
-      className={`history-row history-row-button ${detailed ? "detailed" : ""}`}
-      onClick={() => onOpen?.(item.id)}
-      type="button"
-    >
-      <div className="history-icon">{item.domain.slice(0, 1)}</div>
-      <div className="history-main">
-        <strong>{item.domain}</strong>
-        <span>{item.prediction || "Analysis completed"}</span>
-        {detailed && (
-          <small>{new Date(item.created_at).toLocaleString()}</small>
-        )}
-      </div>
-      <div className="history-risk">
-        <strong>
-          {item.probability == null
-            ? "—"
-            : `${(item.probability * 100).toFixed(1)}%`}
-        </strong>
-        <small>
-          {detailed
-            ? new Date(item.created_at).toLocaleDateString()
-            : "predicted probability"}
-        </small>
-      </div>
-    </button>
-  );
-}
-
-function AnalysisDetail({ analysis, onClose }) {
-  let input = {};
-  let result = {};
-  try {
-    const savedInput = analysis.input ?? analysis.input_json;
-    input =
-      typeof savedInput === "string"
-        ? JSON.parse(savedInput)
-        : savedInput || {};
-  } catch {
-    input = {};
-  }
-  try {
-    const savedResult = analysis.result ?? analysis.result_json;
-    result =
-      typeof savedResult === "string"
-        ? JSON.parse(savedResult)
-        : savedResult || {};
-  } catch {
-    result = {};
-  }
-  const prediction = result.prediction || {};
-  const probability =
-    analysis.probability == null ? null : Number(analysis.probability) * 100;
-  return (
-    <div
-      className="detail-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Analysis details"
-    >
-      <section className="detail-card">
-        <div className="panel-head">
-          <div>
-            <p className="eyebrow">SAVED ANALYSIS #{analysis.id}</p>
-            <h2>{analysis.domain}</h2>
-            <p className="muted">
-              {new Date(analysis.created_at).toLocaleString()}
-            </p>
-          </div>
-          <button className="account-button" onClick={onClose} type="button">
-            Close
-          </button>
-        </div>
-        <div className="detail-summary">
-          <div>
-            <span>Prediction</span>
-            <strong>
-              {prediction.failure_type || analysis.prediction || "—"}
-            </strong>
-          </div>
-          <div>
-            <span>Probability</span>
-            <strong>
-              {probability == null ? "—" : `${probability.toFixed(2)}%`}
-            </strong>
-          </div>
-        </div>
-        {Object.keys(prediction.class_probabilities || result.probability || {})
-          .length > 0 && (
-          <div className="prob-chart">
-            <h3>Saved class probabilities</h3>
-            <HorizontalProbabilities
-              probabilities={
-                prediction.class_probabilities || result.probability || {}
-              }
-            />
-          </div>
-        )}
-        <h3>Recorded inputs</h3>
-        <pre className="detail-json">{JSON.stringify(input, null, 2)}</pre>
-      </section>
-    </div>
-  );
-}
-
-function ChartPanel({ title, eyebrow, description, children }) {
-  return (
-    <section className="panel chart-panel">
-      <div className="panel-head">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
-        </div>
-      </div>
-      {description && <p className="chart-description">{description}</p>}
-      {children}
-    </section>
-  );
-}
-function DonutChart({ data, labelKey, valueKey }) {
-  const total = data.reduce(
-    (sum, item) => sum + Number(item[valueKey] || 0),
-    0,
-  );
-  if (!total) return <Empty text="No chart data yet." />;
-  const colors = [
-    "#315efb",
-    "#17a673",
-    "#f59e0b",
-    "#8b5cf6",
-    "#ef476f",
-    "#0ea5e9",
-  ];
-  let start = 0;
-  const stops = data.map((item, index) => {
-    const end = start + (Number(item[valueKey] || 0) / total) * 100;
-    const stop = `${colors[index % colors.length]} ${start}% ${end}%`;
-    start = end;
-    return stop;
-  });
-  return (
-    <div className="donut-wrap">
-      <div
-        className="donut"
-        style={{ background: `conic-gradient(${stops.join(", ")})` }}
-      >
-        <div className="donut-hole">
-          <strong>{total}</strong>
-          <span>analyses</span>
-        </div>
-      </div>
-      <div className="chart-legend">
-        {data.map((item, index) => (
-          <div key={item[labelKey]}>
-            <i style={{ background: colors[index % colors.length] }} />
-            <span>{item[labelKey]}</span>
-            <b>{item[valueKey]}</b>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-function BarChart({ data, labelKey, valueKey }) {
-  if (!data.length) return <Empty text="No chart data yet." />;
-  const max = Math.max(...data.map((item) => Number(item[valueKey] || 0)), 1);
-  return (
-    <div className="bar-chart">
-      {data.map((item) => (
-        <div className="bar-item" key={item[labelKey]}>
-          <div className="bar-label">
-            <span>{item[labelKey]}</span>
-            <b>{item[valueKey]}</b>
-          </div>
-          <div className="bar-track">
-            <i
-              style={{ width: `${(Number(item[valueKey] || 0) / max) * 100}%` }}
-            />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-function LineChart({ data, labelKey, valueKey, percent = false }) {
-  if (!data.length) return <Empty text="No chart data yet." />;
-  const values = data.map(
-    (item) => Number(item[valueKey] || 0) * (percent ? 100 : 1),
-  );
-  const max = Math.max(...values, 1),
-    min = Math.min(...values, 0),
-    width = 600,
-    height = 220,
-    pad = 28,
-    range = max - min || 1;
-  const points = values.map((value, index) => ({
-    x: pad + (index * (width - pad * 2)) / Math.max(data.length - 1, 1),
-    y: height - pad - ((value - min) / range) * (height - pad * 2),
-  }));
-  return (
-    <div className="line-chart">
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label="Probability trend chart"
-      >
-        <line
-          x1={pad}
-          y1={height - pad}
-          x2={width - pad}
-          y2={height - pad}
-          className="chart-axis"
-        />
-        <polyline
-          points={points.map((p) => `${p.x},${p.y}`).join(" ")}
-          fill="none"
-          className="chart-line"
-        />
-        {points.map((point, index) => (
-          <circle
-            key={index}
-            cx={point.x}
-            cy={point.y}
-            r="4"
-            className="chart-dot"
-          />
-        ))}
-      </svg>
-      <div className="line-labels">
-        {data.map((item, index) => (
-          <span key={index}>{item[labelKey]}</span>
-        ))}
-      </div>
-      <div className="line-range">
-        <span>{percent ? `${max.toFixed(0)}%` : max.toFixed(0)}</span>
-        <span>{percent ? `${min.toFixed(0)}%` : min.toFixed(0)}</span>
-      </div>
-    </div>
-  );
-}
-function HorizontalProbabilities({ probabilities }) {
-  const entries = Object.entries(probabilities);
-  if (!entries.length)
-    return <Empty text="No class probabilities available." />;
-  const max = Math.max(...entries.map(([, value]) => Number(value)), 1);
-  return (
-    <div className="horizontal-probs">
-      {entries.map(([label, value]) => (
-        <div key={label}>
-          <div className="prob-head">
-            <span>{label}</span>
-            <b>{(Number(value) * 100).toFixed(2)}%</b>
-          </div>
-          <div className="prob-track">
-            <i style={{ width: `${(Number(value) / max) * 100}%` }} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Empty({ text }) {
-  return (
-    <div className="empty">
-      <span>◎</span>
-      <p>{text}</p>
     </div>
   );
 }

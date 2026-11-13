@@ -2,6 +2,8 @@
 
 from typing import Any, Dict, List, Tuple
 
+from backend.domain_config import normalize_domain
+
 
 class DomainConstraintEngine:
     """Central source of truth for actionable features and value constraints."""
@@ -48,12 +50,7 @@ class DomainConstraintEngine:
         },
     }
 
-    def normalize_domain(self, domain: str) -> str:
-        value = str(domain).strip().lower()
-        mapping = {name.lower(): name for name in self.CONFIG}
-        if value not in mapping:
-            raise ValueError(f"Unsupported domain: {domain}")
-        return mapping[value]
+    normalize_domain = staticmethod(normalize_domain)
 
     def actionable_features(self, domain: str) -> List[str]:
         return list(self.CONFIG[self.normalize_domain(domain)]["actionable"])

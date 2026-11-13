@@ -11,6 +11,13 @@ DOMAIN_ALIASES = {
     "projects": "Projects",
 }
 
+DOMAIN_DATASETS = {
+    "Student": ("student", "student-mat.csv"),
+    "Software": ("software", "Mozilla.csv"),
+    "Jobs": ("jobs", "ai_resume_screening.csv"),
+    "Projects": ("projects", "Project Management Dataset.csv"),
+}
+
 DOMAIN_REQUIRED_FIELDS = {
     "Student": ("absences", "studytime", "failures", "G1", "G2"),
     "Software": ("pr", "cl", "pd", "co", "rp", "os", "bs", "bsr", "re", "at"),

@@ -2210,174 +2210,104 @@ After the audit, implement the refactoring incrementally in the order defined ab
 
 **Baseline rule:** Preserve the current authenticated four-domain platform as the starting point. Do not restart from the original coding stage or replace the existing application with a new implementation.
 
-# Stage 4: Complete Code Simplification and Optimization
+# Stage 7 – CSS, UI & Frontend Quality Optimization
 
-Continue my project from the **Stage 3 Optimized ZIP**. Treat all previously completed Stage 2 and Stage 3 changes as part of the existing project. Do not redo or overwrite them unnecessarily.
+Continue my AI Failure Intelligence Platform project from **Stage 6 – Frontend Optimized**.
 
-## 1. Previously Completed Work – Preserve Everything
+**Starting project:** `AI-Failure-Intelligence-Platform-Stage6-Frontend-Optimized.zip`
 
-### Stage 2 – Backend and Core Optimization
+## Main objective
 
-The following optimizations have already been completed:
+Perform a thorough Stage 7 optimization focused on CSS cleanup, UI consistency, responsive design, accessibility, frontend quality and genuine code redundancy removal.
 
-| File | Original lines | Stage 2 lines |
-|---|---:|---:|
-| `frontend/src/App.jsx` | 1,230 | 1,221 |
-| `backend/analytics/failure_profiles.py` | 1,056 | 423 |
-| `backend/counterfactual/generator.py` | 797 | 271 |
-| `backend/api.py` | 469 | 446 |
-| `backend/ml/counterfactual_engine.py` | 470 | 313 |
-| `backend/recommendation/recommender.py` | 300 | 144 |
+Do not simply shorten code to reduce line counts. Prioritize clean architecture, maintainability, performance and preserving existing functionality.
 
-- 1,504 lines removed from these six files.
-- Added `frontend/src/lib/api.js` (21 lines) to provide the missing API helper module.
-- No application source files deleted.
-- All 20 previously verified ML artifacts were preserved with matching SHA-256 hashes.
-- Backend smoke tests and several functional tests were reported as passing.
+## 1. CSS audit and optimization
 
-### Stage 3 – Additional Simplification
+- Inspect all CSS files, especially `frontend/src/App.css`.
+- Identify genuinely duplicated CSS rules and declarations.
+- Consolidate repeated styling patterns.
+- Remove unused CSS only after checking all component references.
+- Avoid unnecessary overrides and conflicting selectors.
+- Use reusable CSS variables for repeated colors, spacing, borders and shadows where appropriate.
+- Preserve the existing visual identity unless an improvement is clearly beneficial.
 
-The following changes have already been completed:
+## 2. UI and responsive design
 
-| File | Stage 2 lines | Stage 3 lines |
-|---|---:|---:|
-| `candidate_sampler.py` | 325 | 108 |
-| `profile_guidance.py` | 278 | 88 |
-| `rules.py` | 202 | 80 |
-| `auth.py` | 278 | 279 |
+- Check all screens and components.
+- Improve consistency in buttons, cards, forms, tables, charts and navigation.
+- Check desktop, tablet and mobile layouts.
+- Fix horizontal overflow, spacing problems and broken layouts.
+- Improve loading, empty, error and success states.
+- Keep all four domain workflows functional: Student, Software, Jobs and Projects.
 
-- Three files were significantly simplified.
-- `auth.py` received a small modification.
-- No files were added or deleted.
-- 528 fewer project-wide lines were reported.
-- Stage 2 project-wide count: 7,526 lines.
-- Stage 3 project-wide count: 6,998 lines.
-- All 20 previously verified ML artifacts were reported unchanged.
-- Backend, API, authentication, database, domain, recommendation, counterfactual, and other regression tests were reported as passing.
-- Frontend build, ESLint, and browser-based chart testing remained untested because frontend dependencies were unavailable.
+## 3. Accessibility
 
-**Important:** These are previously reported results. Independently verify the actual Stage 3 ZIP before relying on them. Do not assume a test passed without rerunning it.
+- Add appropriate labels and accessible names.
+- Check keyboard navigation and visible focus states.
+- Improve color contrast where necessary.
+- Check semantic HTML and ARIA usage.
+- Ensure charts and important information have accessible descriptions.
 
-## 2. Stage 4 – Main Objective
+## 4. Frontend quality
 
-I want the entire application codebase to become:
+- Review component structure and props.
+- Remove genuinely unused imports, variables and components.
+- Simplify repeated event handlers and state logic where safe.
+- Check API error handling and loading behavior.
+- Avoid unnecessary dependencies.
+- Do not introduce TypeScript or a new UI framework unless there is a compelling reason.
 
-- As short and simple as reasonably possible.
-- Clean, readable, and beginner-friendly.
-- Free of unnecessary duplicate functions and repetitive code.
-- Easy to maintain and understand.
-- Efficient without sacrificing functionality.
+## 5. Testing
 
-Review the complete frontend and backend, not just the files optimized previously.
+Run the following wherever possible:
 
-## 3. Find and Remove Repetition
+- `npm ci`
+- `npm run build`
+- `npm run lint`
+- Backend Python compilation and regression tests.
+- Four-domain integration/smoke tests.
+- API, authentication, registration, login and history tests.
+- Frontend import and JSX checks.
+- ZIP integrity verification.
 
-Inspect every application source file for:
+If a test cannot run, explain why. Never report an unexecuted test as passed.
 
-- Duplicate functions and implementations.
-- Repeated API request logic.
-- Repeated validation and error-handling logic.
-- Duplicate frontend components and UI logic.
-- Unnecessary conditions and loops.
-- Unused variables, imports, and functions.
-- Redundant files and obsolete code.
-- Unnecessary complexity and overly long functions.
+## 6. Preserve existing project functionality and artifacts
 
-Consolidate genuinely shared logic into reusable utilities or components.
+- Preserve all 20 ML model artifacts exactly.
+- Compare their SHA-256 hashes before and after.
+- Do not retrain or replace models.
+- Preserve datasets, notebooks, API endpoints, authentication, saved history, recommendations, analytics, counterfactual generation and What-If functionality.
+- Do not remove features merely to reduce code.
 
-Do not introduce excessive abstractions, unnecessary file splitting, or complicated one-liners.
+## 7. Code and project reporting
 
-## 4. Preserve All Existing Functionality
+Provide:
 
-Do not break, remove, or redesign existing features.
-
-Preserve:
-
-- Registration, login, and authentication.
-- Student, Software, Jobs, and Projects domain analyses.
-- All four production ML models and their artifacts.
-- Dashboard analytics and charts.
-- History and database persistence.
-- Recommendations.
-- Counterfactual generation.
-- What-If analysis.
-- Multi-user isolation.
-- All existing API endpoints and response contracts.
-- Database schema.
-- Model architecture, preprocessing, standardization, prediction, clustering, and evaluation behavior.
-
-Do not unnecessarily retrain models or modify ML artifacts.
-
-## 5. Frontend and Backend Optimization
-
-Optimize the entire codebase.
-
-For the frontend:
-- Simplify `App.jsx` and other components.
-- Remove duplicated UI and API logic.
-- Reuse common components and utilities.
-- Preserve existing appearance, navigation, charts, and interactions.
-
-For the backend:
-- Simplify repeated business logic.
-- Consolidate reusable functions.
-- Preserve domain-specific behavior.
-- Maintain API compatibility and database operations.
-
-## 6. Testing and Validation
-
-Run and report the results of:
-
-1. Python compilation.
-2. Frontend syntax and import checks.
-3. Frontend build and lint, where dependencies permit.
-4. Authentication and registration.
-5. All four domain analyses.
-6. Dashboard analytics and charts.
-7. Recommendations.
-8. Counterfactual generation.
-9. What-If analysis.
-10. History and database persistence.
-11. Multi-user isolation.
-12. API compatibility.
-13. ML artifact integrity.
-14. Complete ZIP integrity and extraction.
-
-Clearly identify passed, failed, and untested checks. Never claim success without actual execution.
-
-## 7. Final Code Reduction Report
-
-Use consistent counting rules and provide:
-
-- Original project line count.
-- Stage 2 project line count.
-- Stage 3 project line count.
-- Stage 4 final project line count.
-- Total reduction from the original project.
-- Additional reduction achieved in Stage 4.
-- Modified, added, and deleted files.
-- Important simplifications.
+- Before-and-after source line counts using the same counting rules.
+- Files added, modified and deleted.
+- CSS duplication removed.
+- Actual code reduction versus code merely moved into components.
 - Test results.
-- Confirmation of whether all 20 ML artifacts remain unchanged.
+- ML artifact integrity results.
+- Remaining issues and recommendations.
 
-Do not count documentation, datasets, binaries, caches, generated files, or dependency lockfiles as application source code. Explain the counting method.
+## 8. Final deliverable
 
-## 8. Final Deliverable
+Create a complete ZIP named:
 
-Provide one complete Stage 4 optimized ZIP containing the entire application.
+`AI-Failure-Intelligence-Platform-Stage7-UI-Optimized.zip`
 
-The ZIP must include all necessary source files, configuration files, and project dependencies metadata. Do not provide only snippets or partial folders.
+Verify that the ZIP exists, opens correctly and contains the complete project.
 
-## Strict Instructions
+Keep Stage 6 unchanged as a backup. Do not overwrite previous stages.
 
-- Start from the actual Stage 3 ZIP.
-- Preserve all previously completed Stage 2 and Stage 3 changes.
-- Do not repeat completed work unnecessarily.
-- Do not sacrifice functionality to reduce line count.
-- Do not delete files without checking references.
-- Do not modify ML artifacts unnecessarily.
-- Do not make unnecessary architectural changes.
-- Do not hide failed or untested checks.
-- Actually modify the project files and verify the final ZIP.
+**Important working rules:**
 
-**Final goal: One complete, functional application with the simplest, shortest practical, cleanest codebase and no unnecessary repetitive functions or code.**
+1. First inspect the actual Stage 6 ZIP; do not assume previous reports are perfectly accurate.
+2. Verify the existing files and component structure before editing.
+3. Make changes incrementally and test after each major group of changes.
+4. Do not invent test results, file counts or line counts.
+5. Be careful not to introduce regressions.
+6. Finish the actual implementation and provide the downloadable ZIP—not just recommendations.
