@@ -2210,104 +2210,50 @@ After the audit, implement the refactoring incrementally in the order defined ab
 
 **Baseline rule:** Preserve the current authenticated four-domain platform as the starting point. Do not restart from the original coding stage or replace the existing application with a new implementation.
 
-# Stage 7 – CSS, UI & Frontend Quality Optimization
+# Code Optimization – Reduce Lines of Code
 
-Continue my AI Failure Intelligence Platform project from **Stage 6 – Frontend Optimized**.
+Continue my AI Failure Intelligence Platform project from the current stage.
 
-**Starting project:** `AI-Failure-Intelligence-Platform-Stage6-Frontend-Optimized.zip`
+**Main objective:** Reduce unnecessary lines of code and make the project simpler, cleaner and easier to maintain.
 
-## Main objective
+### Instructions
 
-Perform a thorough Stage 7 optimization focused on CSS cleanup, UI consistency, responsive design, accessibility, frontend quality and genuine code redundancy removal.
+1. Inspect the entire project before making changes.
+2. Identify duplicate code, repeated CSS, unnecessary comments, unused imports, unused variables and redundant logic.
+3. Simplify long functions and repeated code wherever possible.
+4. Remove unnecessary CSS rules and combine duplicate selectors.
+5. Simplify React components without changing their functionality.
+6. Avoid creating unnecessary components or files.
+7. Do not change the UI design or introduce new features.
+8. Do not add dependencies or change frameworks.
+9. Preserve all four workflows: Student, Software, Jobs and Projects.
+10. Preserve all APIs, authentication, registration, login, history, ML predictions, recommendations, analytics, What-If and counterfactual functionality.
+11. Preserve all 20 ML model artifacts exactly. Do not retrain or replace them.
+12. Keep the original project as a backup. Never overwrite previous stages.
 
-Do not simply shorten code to reduce line counts. Prioritize clean architecture, maintainability, performance and preserving existing functionality.
+### Testing
 
-## 1. CSS audit and optimization
+- Run frontend build and lint.
+- Run backend tests.
+- Test all four domain workflows.
+- Check API and authentication functionality.
+- Verify all 20 ML model SHA-256 hashes before and after.
+- Verify ZIP integrity.
 
-- Inspect all CSS files, especially `frontend/src/App.css`.
-- Identify genuinely duplicated CSS rules and declarations.
-- Consolidate repeated styling patterns.
-- Remove unused CSS only after checking all component references.
-- Avoid unnecessary overrides and conflicting selectors.
-- Use reusable CSS variables for repeated colors, spacing, borders and shadows where appropriate.
-- Preserve the existing visual identity unless an improvement is clearly beneficial.
-
-## 2. UI and responsive design
-
-- Check all screens and components.
-- Improve consistency in buttons, cards, forms, tables, charts and navigation.
-- Check desktop, tablet and mobile layouts.
-- Fix horizontal overflow, spacing problems and broken layouts.
-- Improve loading, empty, error and success states.
-- Keep all four domain workflows functional: Student, Software, Jobs and Projects.
-
-## 3. Accessibility
-
-- Add appropriate labels and accessible names.
-- Check keyboard navigation and visible focus states.
-- Improve color contrast where necessary.
-- Check semantic HTML and ARIA usage.
-- Ensure charts and important information have accessible descriptions.
-
-## 4. Frontend quality
-
-- Review component structure and props.
-- Remove genuinely unused imports, variables and components.
-- Simplify repeated event handlers and state logic where safe.
-- Check API error handling and loading behavior.
-- Avoid unnecessary dependencies.
-- Do not introduce TypeScript or a new UI framework unless there is a compelling reason.
-
-## 5. Testing
-
-Run the following wherever possible:
-
-- `npm ci`
-- `npm run build`
-- `npm run lint`
-- Backend Python compilation and regression tests.
-- Four-domain integration/smoke tests.
-- API, authentication, registration, login and history tests.
-- Frontend import and JSX checks.
-- ZIP integrity verification.
-
-If a test cannot run, explain why. Never report an unexecuted test as passed.
-
-## 6. Preserve existing project functionality and artifacts
-
-- Preserve all 20 ML model artifacts exactly.
-- Compare their SHA-256 hashes before and after.
-- Do not retrain or replace models.
-- Preserve datasets, notebooks, API endpoints, authentication, saved history, recommendations, analytics, counterfactual generation and What-If functionality.
-- Do not remove features merely to reduce code.
-
-## 7. Code and project reporting
+### Final report
 
 Provide:
 
-- Before-and-after source line counts using the same counting rules.
-- Files added, modified and deleted.
-- CSS duplication removed.
-- Actual code reduction versus code merely moved into components.
+- Before-and-after line counts.
+- Actual lines removed.
+- Files modified, added and deleted.
+- CSS and JavaScript redundancy removed.
 - Test results.
 - ML artifact integrity results.
-- Remaining issues and recommendations.
-
-## 8. Final deliverable
+- Remaining issues.
 
 Create a complete ZIP named:
 
-`AI-Failure-Intelligence-Platform-Stage7-UI-Optimized.zip`
+`AI-Failure-Intelligence-Platform-Code-Optimized.zip`
 
-Verify that the ZIP exists, opens correctly and contains the complete project.
-
-Keep Stage 6 unchanged as a backup. Do not overwrite previous stages.
-
-**Important working rules:**
-
-1. First inspect the actual Stage 6 ZIP; do not assume previous reports are perfectly accurate.
-2. Verify the existing files and component structure before editing.
-3. Make changes incrementally and test after each major group of changes.
-4. Do not invent test results, file counts or line counts.
-5. Be careful not to introduce regressions.
-6. Finish the actual implementation and provide the downloadable ZIP—not just recommendations.
+**Important:** Focus on actual code reduction, not moving code into other files. Keep the implementation simple. Do not sacrifice functionality just to reduce line counts. If code is already clean, leave it unchanged rather than forcing reductions.
