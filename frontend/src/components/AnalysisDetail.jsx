@@ -1,4 +1,4 @@
-import { HorizontalProbabilities } from "./Charts";
+import { HorizontalProbabilities } from "./chart.jsx";
 
 export default function AnalysisDetail({ analysis, onClose }) {
   let input = {};
