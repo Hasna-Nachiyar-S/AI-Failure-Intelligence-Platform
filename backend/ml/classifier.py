@@ -6,7 +6,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 
-
 class Classifier:
 
     def __init__(self):
@@ -14,9 +13,7 @@ class Classifier:
         self.models_dir = Path(__file__).resolve().parents[2] / "models"
         self.models_dir.mkdir(exist_ok=True)
 
-    # ----------------------------------------------------
     # Split dataset
-    # ----------------------------------------------------
 
     def split_data(self, df):
 
@@ -34,9 +31,7 @@ class Classifier:
             stratify=y
         )
 
-    # ----------------------------------------------------
     # Logistic Regression
-    # ----------------------------------------------------
 
     def train_logistic(self, X_train, y_train):
 
@@ -49,9 +44,7 @@ class Classifier:
 
         return model
 
-    # ----------------------------------------------------
     # Decision Tree
-    # ----------------------------------------------------
 
     def train_decision_tree(self, X_train, y_train):
 
@@ -63,9 +56,7 @@ class Classifier:
 
         return model
 
-    # ----------------------------------------------------
     # Random Forest
-    # ----------------------------------------------------
 
     def train_random_forest(self, X_train, y_train):
 
@@ -79,17 +70,13 @@ class Classifier:
 
         return model
 
-    # ----------------------------------------------------
     # Predict
-    # ----------------------------------------------------
 
     def predict(self, model, X):
 
         return model.predict(X)
 
-    # ----------------------------------------------------
     # Save model
-    # ----------------------------------------------------
 
     def save_model(self, model, filename):
 
@@ -99,9 +86,7 @@ class Classifier:
 
         print(f"Model saved -> {path}")
 
-    # ----------------------------------------------------
     # Load model
-    # ----------------------------------------------------
 
     def load_model(self, filename):
 

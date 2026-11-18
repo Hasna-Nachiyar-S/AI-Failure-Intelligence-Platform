@@ -1,4 +1,4 @@
-import { Empty } from "./components/Shared";
+import { Empty } from "./shared";
 
 export function DonutChart({ data, labelKey, valueKey }) {
   const total = data.reduce(

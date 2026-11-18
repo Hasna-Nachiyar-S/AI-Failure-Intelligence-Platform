@@ -8,7 +8,6 @@ from backend.ml.classifier import Classifier
 from backend.ml.evaluator import Evaluator
 from backend.ml.clustering import Clustering
 
-
 class Trainer:
 
     def __init__(self):
@@ -25,9 +24,7 @@ class Trainer:
         self.data_dir = self.project_root / "data"
         self.data_dir.mkdir(exist_ok=True)
 
-    # -------------------------------------------------
     # Load + Standardize + Merge + Preprocess
-    # -------------------------------------------------
 
     def prepare_data(self):
 
@@ -59,9 +56,7 @@ class Trainer:
 
         return processed, processor
 
-    # -------------------------------------------------
     # Train all classification models
-    # -------------------------------------------------
 
     def train_classifiers(self, processed):
 
@@ -116,9 +111,7 @@ class Trainer:
 
         return best_model
 
-    # -------------------------------------------------
     # Save classifier, scaler and encoders
-    # -------------------------------------------------
 
     def save_classifier(self, model, processor):
 
@@ -141,9 +134,7 @@ class Trainer:
 
         print("Classifier Saved")
 
-    # -------------------------------------------------
     # Train clustering
-    # -------------------------------------------------
 
     def train_clusters(self, processed):
 
@@ -175,9 +166,7 @@ class Trainer:
 
         print("Clustered dataset saved.")
 
-    # -------------------------------------------------
     # Run everything
-    # -------------------------------------------------
 
     def run(self):
 
@@ -200,7 +189,6 @@ class Trainer:
         print("=" * 60)
         print("STEP 7 COMPLETED SUCCESSFULLY")
         print("=" * 60)
-
 
 if __name__ == "__main__":
 

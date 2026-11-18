@@ -40,7 +40,6 @@ class CounterfactualGenerator:
         self.profile_analyzer = FailureProfileAnalyzer(n_clusters=3)
         self.profile_guidance = ProfileGuidanceEngine()
 
-
     # Prediction
 
     def predict(self, data):
@@ -52,7 +51,6 @@ class CounterfactualGenerator:
             "probability": result["probability"],
             "class_probabilities": result.get("class_probabilities", {}),
         }
-
 
     # Candidate generation
 

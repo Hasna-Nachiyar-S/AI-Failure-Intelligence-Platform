@@ -4,7 +4,6 @@ import pandas as pd
 
 from backend.utils.data_loader import load_all
 
-
 class FeatureAuditor:
 
     def __init__(self):
@@ -82,9 +81,7 @@ class FeatureAuditor:
 
         datasets = load_all()
 
-        # --------------------------------------------------
         # STUDENT
-        # --------------------------------------------------
 
         student = datasets["student"].copy()
 
@@ -110,9 +107,7 @@ class FeatureAuditor:
             student_features
         )
 
-        # --------------------------------------------------
         # SOFTWARE
-        # --------------------------------------------------
 
         software = datasets["software"].copy()
 
@@ -148,9 +143,7 @@ class FeatureAuditor:
             print(f"\n--- {feature} ---")
             print(software[feature].head(20).to_string(index=False))
 
-        # --------------------------------------------------
         # JOBS
-        # --------------------------------------------------
 
         jobs = datasets["jobs"].copy()
 
@@ -175,9 +168,7 @@ class FeatureAuditor:
             jobs_features
         )
 
-        # --------------------------------------------------
         # PROJECTS
-        # --------------------------------------------------
 
         projects = datasets["projects"].copy()
 
@@ -223,7 +214,6 @@ class FeatureAuditor:
             "Failure_Type",
             projects_features
         )
-
 
 if __name__ == "__main__":
     FeatureAuditor().run()

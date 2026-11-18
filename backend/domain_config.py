@@ -31,7 +31,6 @@ DOMAIN_REQUIRED_FIELDS = {
     ),
 }
 
-
 def normalize_domain(domain: object) -> str:
     """Return the canonical domain name or raise ValueError for unknown input."""
     value = str(domain or "").strip().lower()

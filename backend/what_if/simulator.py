@@ -2,7 +2,6 @@ from backend.counterfactual.generator import (
     CounterfactualGenerator
 )
 
-
 class WhatIfSimulator:
 
     def __init__(self, model_dir="models"):

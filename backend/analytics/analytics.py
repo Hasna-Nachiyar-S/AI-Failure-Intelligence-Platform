@@ -1,7 +1,6 @@
 from typing import Dict
 import pandas as pd
 
-
 class Analytics:
 
     @staticmethod

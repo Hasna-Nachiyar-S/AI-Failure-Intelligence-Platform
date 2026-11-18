@@ -87,13 +87,9 @@ class DomainModelManager:
         # dataset column spelling. Support both current and legacy aliases.
         aliases = {
             "Project Type": "Project_Type",
-            "Project_Type": "Project_Type",
             "Project Cost": "Project_Cost",
-            "Project_Cost": "Project_Cost",
             "Project Benefit": "Project_Benefit",
-            "Project_Benefit": "Project_Benefit",
             "Completion%": "Completion",
-            "Completion": "Completion"
         }
 
         row = {}

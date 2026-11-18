@@ -4,7 +4,6 @@ import joblib
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
-
 class Clustering:
 
     def __init__(self):
@@ -12,9 +11,7 @@ class Clustering:
         self.models_dir = Path(__file__).resolve().parents[2] / "models"
         self.models_dir.mkdir(exist_ok=True)
 
-    # ---------------------------------------------------
     # Find the best K using Silhouette Score
-    # ---------------------------------------------------
 
     def find_best_k(self, X):
 
@@ -48,9 +45,7 @@ class Clustering:
 
         return best_k
 
-    # ---------------------------------------------------
     # Train KMeans
-    # ---------------------------------------------------
 
     def train(self, X, k):
 
@@ -68,17 +63,13 @@ class Clustering:
 
         return model
 
-    # ---------------------------------------------------
     # Predict Cluster
-    # ---------------------------------------------------
 
     def predict(self, model, X):
 
         return model.predict(X)
 
-    # ---------------------------------------------------
     # Add cluster column to dataframe
-    # ---------------------------------------------------
 
     def add_clusters(self, df, model):
 
@@ -90,9 +81,7 @@ class Clustering:
 
         return df
 
-    # ---------------------------------------------------
     # Save Model
-    # ---------------------------------------------------
 
     def save_model(self, model, filename="kmeans.pkl"):
 
@@ -102,9 +91,7 @@ class Clustering:
 
         print(f"KMeans saved -> {path}")
 
-    # ---------------------------------------------------
     # Load Model
-    # ---------------------------------------------------
 
     def load_model(self, filename="kmeans.pkl"):
 

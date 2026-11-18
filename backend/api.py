@@ -184,6 +184,17 @@ def current_user(session: Optional[str] = Cookie(default=None, alias=SESSION_COO
         raise HTTPException(status_code=401, detail="Authentication required.")
     return user
 
+def _run_or_400(operation, preserve_http=False):
+    try:
+        return operation()
+    except HTTPException as exc:
+        if preserve_http:
+            raise
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
 def validate_domain_payload(data: FailureInput, payload: dict) -> None:
     domain = str(data.Domain).strip().lower()
     if domain not in DOMAIN_ALIASES:
@@ -215,19 +226,7 @@ def predict(data: FailureInput, user: dict = Depends(current_user)):
     payload = data.model_dump()
     validate_domain_payload(data, payload)
 
-    try:
-
-        return manager.predict(
-            data.Domain,
-            payload
-        )
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return _run_or_400(lambda: manager.predict(data.Domain, payload))
 
 @app.post("/recommend")
 def recommend(data: FailureInput, user: dict = Depends(current_user)):
@@ -235,25 +234,18 @@ def recommend(data: FailureInput, user: dict = Depends(current_user)):
     payload = data.model_dump()
     validate_domain_payload(data, payload)
 
-    try:
+    def operation():
         result = recommender.recommend(payload)
         prediction = result.get("prediction") or {}
         probability = prediction.get("probability")
-        failure_type = prediction.get("failure_type")
         record_analysis(
-            user["id"],
-            str(data.Domain),
-            failure_type,
+            user["id"], str(data.Domain), prediction.get("failure_type"),
             float(probability) if probability is not None else None,
-            json.dumps(payload, default=str),
-            json.dumps(result, default=str),
+            json.dumps(payload, default=str), json.dumps(result, default=str),
         )
         return result
 
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    return _run_or_400(operation, preserve_http=True)
 
 @app.get("/auth/me")
 def auth_me(user: dict = Depends(current_user)):
@@ -355,21 +347,11 @@ def generate_counterfactual(
     max_guided_features = payload.pop("max_guided_features", 2)
     desired_prediction = payload.pop("desired_prediction", None)
 
-    try:
-
-        return counterfactual.generate(
-            payload,
-            desired_prediction=desired_prediction,
-            profile_guided=bool(profile_guided),
-            max_guided_features=max_guided_features
-        )
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return _run_or_400(lambda: counterfactual.generate(
+        payload, desired_prediction=desired_prediction,
+        profile_guided=bool(profile_guided),
+        max_guided_features=max_guided_features,
+    ))
 
 @app.post("/what-if")
 def simulate_what_if(
@@ -395,35 +377,12 @@ def simulate_what_if(
             detail={"domain": data.Domain, "invalid_changes": reasons},
         )
 
-    try:
-
-        return what_if.simulate(
-            payload,
-            changes
-        )
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return _run_or_400(lambda: what_if.simulate(payload, changes))
 
 @app.get("/profiles/{domain}")
 def get_failure_profiles(domain: str):
 
-    try:
-
-        return profile_analyzer.get_profiles(
-            domain
-        )
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return _run_or_400(lambda: profile_analyzer.get_profiles(domain))
 
 @app.post("/profiles/{domain}/identify")
 def identify_failure_profile(
@@ -431,16 +390,4 @@ def identify_failure_profile(
     data: dict
 ):
 
-    try:
-
-        return profile_analyzer.predict_profile(
-            domain,
-            data
-        )
-
-    except Exception as e:
-
-        raise HTTPException(
-            status_code=400,
-            detail=str(e)
-        )
+    return _run_or_400(lambda: profile_analyzer.predict_profile(domain, data))

@@ -6,11 +6,9 @@ renders charts in React from authenticated analysis-history data.
 
 import matplotlib.pyplot as plt
 
-
 def _require_column(df, column):
     if column not in df.columns:
         raise KeyError(f"Column {column!r} is not present in the dataset.")
-
 
 def plot_category(df, column):
     """Plot category counts for any available dataset column."""
@@ -22,7 +20,6 @@ def plot_category(df, column):
     plt.tight_layout()
     plt.show()
     return ax
-
 
 def plot_pie(df, column):
     """Plot category proportions without assuming a domain-specific column."""

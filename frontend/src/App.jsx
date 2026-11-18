@@ -1,8 +1,20 @@
 import { useEffect, useState } from "react";
 import DomainFields from "./components/DomainFields";
 import AnalysisDetail from "./components/AnalysisDetail";
-import { BarChart, DonutChart, HorizontalProbabilities, LineChart } from "./components/Charts";
-import { ChartPanel, Empty, Field, HistoryRow, Stat, Topbar } from "./components/Shared";
+import {
+  BarChart,
+  DonutChart,
+  HorizontalProbabilities,
+  LineChart,
+} from "./components/chart";
+import {
+  ChartPanel,
+  Empty,
+  Field,
+  HistoryRow,
+  Stat,
+  Topbar,
+} from "./components/shared";
 import { DOMAINS, WHAT_IF_OPTIONS } from "./config/domains";
 import { api } from "./lib/api";
 

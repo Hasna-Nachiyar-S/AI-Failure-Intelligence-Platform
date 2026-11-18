@@ -7,7 +7,6 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-
 class Evaluator:
 
     def evaluate(self, model, X_test, y_test):
@@ -66,9 +65,7 @@ class Evaluator:
             "f1": f1
         }
 
-    # ----------------------------------------
     # Compare all trained models
-    # ----------------------------------------
 
     def compare_models(self, results):
 

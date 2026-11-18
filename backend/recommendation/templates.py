@@ -1,8 +1,6 @@
 class RecommendationTemplates:
 
-    # --------------------------------------------------
     # Generic recommendations
-    # --------------------------------------------------
 
     GENERIC = {
         "Passed": [
@@ -24,9 +22,7 @@ class RecommendationTemplates:
         ]
     }
 
-    # --------------------------------------------------
     # Student
-    # --------------------------------------------------
 
     STUDENT = {
         "Exam Failure": [
@@ -43,9 +39,7 @@ class RecommendationTemplates:
         ]
     }
 
-    # --------------------------------------------------
     # Software
-    # --------------------------------------------------
 
     SOFTWARE = {
         "default": [
@@ -56,9 +50,7 @@ class RecommendationTemplates:
         ]
     }
 
-    # --------------------------------------------------
     # Jobs
-    # --------------------------------------------------
 
     JOBS = {
         "Rejected": [
@@ -75,9 +67,7 @@ class RecommendationTemplates:
         ]
     }
 
-    # --------------------------------------------------
     # Projects
-    # --------------------------------------------------
 
     PROJECTS = {
         "default": [
@@ -88,9 +78,7 @@ class RecommendationTemplates:
         ]
     }
 
-    # --------------------------------------------------
     # Get recommendations
-    # --------------------------------------------------
 
     @classmethod
     def get_recommendations(cls, domain, failure_type):

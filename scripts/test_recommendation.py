@@ -9,7 +9,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from backend.recommendation.recommender import Recommender
 from scripts.domain_cases import CASES
 
-
 def main():
     recommender = Recommender()
     for domain in ("Student", "Jobs"):
@@ -20,7 +19,6 @@ def main():
         assert "improvement_actions" in result
         print(f"[PASS] {domain}: {result['prediction']['failure_type']}")
     print("Recommendation smoke tests passed.")
-
 
 if __name__ == "__main__":
     main()

@@ -1,6 +1,5 @@
 from backend.what_if.simulator import WhatIfSimulator
 
-
 def main():
 
     print("=" * 60)
@@ -19,9 +18,7 @@ def main():
     print("\nOriginal input:")
     print(original)
 
-    # ---------------------------------------------------------
     # What-if scenario
-    # ---------------------------------------------------------
 
     changes = {
         "Score": 9
@@ -50,7 +47,6 @@ def main():
     print("\n" + "=" * 60)
     print("WHAT-IF TEST COMPLETED")
     print("=" * 60)
-
 
 if __name__ == "__main__":
     main()

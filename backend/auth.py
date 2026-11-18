@@ -1,4 +1,3 @@
-
 import hashlib
 import json
 import hmac
@@ -15,12 +14,10 @@ DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 SESSION_COOKIE = "afi_session"
 SESSION_MAX_AGE = 60 * 60 * 24 * 7
 
-
 def _connect():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
-
 
 def init_db():
     with _connect() as conn:
@@ -58,14 +55,11 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_analyses_created ON analyses(created_at);
         """)
 
-
 def _now():
     return datetime.now(timezone.utc)
 
-
 def _iso(dt):
     return dt.isoformat()
-
 
 def _hash_password(password: str, salt: bytes) -> str:
     digest = hashlib.pbkdf2_hmac(
@@ -76,11 +70,9 @@ def _hash_password(password: str, salt: bytes) -> str:
     )
     return f"pbkdf2_sha256$310000${salt.hex()}${digest.hex()}"
 
-
 def hash_password(password: str) -> str:
     salt = os.urandom(16)
     return _hash_password(password, salt)
-
 
 def verify_password(password: str, stored: str) -> bool:
     try:
@@ -98,7 +90,6 @@ def verify_password(password: str, stored: str) -> bool:
     except (ValueError, TypeError):
         return False
 
-
 def create_user(full_name: str, email: str, password: str):
     now = _iso(_now())
     with _connect() as conn:
@@ -115,7 +106,6 @@ def create_user(full_name: str, email: str, password: str):
             raise ValueError("An account with this email already exists.")
     return get_user(user_id)
 
-
 def authenticate(email: str, password: str):
     with _connect() as conn:
         row = conn.execute(
@@ -126,7 +116,6 @@ def authenticate(email: str, password: str):
         return None
     return dict(row)
 
-
 def get_user(user_id: int):
     with _connect() as conn:
         row = conn.execute(
@@ -134,7 +123,6 @@ def get_user(user_id: int):
             (user_id,),
         ).fetchone()
     return dict(row) if row else None
-
 
 def create_session(user_id: int):
     raw_token = secrets.token_urlsafe(48)
@@ -153,7 +141,6 @@ def create_session(user_id: int):
         )
     return raw_token
 
-
 def get_user_by_session(raw_token: Optional[str]):
     if not raw_token:
         return None
@@ -170,14 +157,12 @@ def get_user_by_session(raw_token: Optional[str]):
         ).fetchone()
     return dict(row) if row else None
 
-
 def delete_session(raw_token: Optional[str]):
     if not raw_token:
         return
     token_hash = hashlib.sha256(raw_token.encode()).hexdigest()
     with _connect() as conn:
         conn.execute("DELETE FROM sessions WHERE token_hash = ?", (token_hash,))
-
 
 def record_analysis(user_id: int, domain: str, prediction: Optional[str],
                     probability: Optional[float], input_json: str, result_json: str):
@@ -190,7 +175,6 @@ def record_analysis(user_id: int, domain: str, prediction: Optional[str],
             """,
             (user_id, domain, prediction, probability, input_json, result_json, _iso(_now())),
         )
-
 
 def get_dashboard(user_id: int):
     with _connect() as conn:
@@ -236,7 +220,6 @@ def get_dashboard(user_id: int):
         "average_probability": avg,
     }
 
-
 def get_analysis(user_id: int, analysis_id: int):
     with _connect() as conn:
         row = conn.execute(
@@ -260,7 +243,6 @@ def get_analysis(user_id: int, analysis_id: int):
         item["result"] = {}
     return item
 
-
 def get_history(user_id: int, limit: int = 50):
     with _connect() as conn:
         rows = conn.execute(
@@ -274,6 +256,5 @@ def get_history(user_id: int, limit: int = 50):
             (user_id, min(max(limit, 1), 100)),
         ).fetchall()
     return [dict(row) for row in rows]
-
 
 init_db()

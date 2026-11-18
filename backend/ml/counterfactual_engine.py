@@ -157,7 +157,6 @@ class CounterfactualEngine:
     # CANDIDATE VALUES
 
     @staticmethod
-    @staticmethod
     def _candidate_values(value: Any, feature: str) -> List[Any]:
         if value is None:
             return []

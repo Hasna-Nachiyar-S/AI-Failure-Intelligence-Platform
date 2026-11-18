@@ -2194,66 +2194,1068 @@ The code-reusability phase is complete only when:
 
 The goal is not to eliminate every repeated line at any cost. The goal is to remove unnecessary duplication while keeping the platform understandable, reliable, and extensible.
 
-## 37.5 Current Next Action
+# Deep Code Optimization
 
-**Next task: Step 1 — Complete Source-Code Audit.**
+Continue optimizing my existing **AI Failure Intelligence Platform** project. The previous optimization pass achieved only 199 lines of reduction, which is insufficient. I want a much deeper optimization.
 
-Start by inspecting the current complete project baseline and generating a file-by-file inventory of duplication and reusability opportunities.
+## Project files
 
-Do not immediately rewrite the entire application. First establish what can safely be shared, what must remain domain-specific, and which tests are needed to protect existing behavior.
+Use the latest optimized project ZIP:
+`AI-Failure-Intelligence-Platform-Code-Optimized.zip`
 
-After the audit, implement the refactoring incrementally in the order defined above.
+If the original project or previous backup is available, use it for comparison and recovery when necessary.
 
-**Current status:** Comprehensive reusability audit and second-stage refactoring — NOT YET STARTED.
+## Primary objective
 
-**Completion status:** Pending source-code audit, implementation, regression testing, and packaging.
+Achieve **at least 2,000 NET lines of code reduction** across the project, if safely achievable.
 
-**Baseline rule:** Preserve the current authenticated four-domain platform as the starting point. Do not restart from the original coding stage or replace the existing application with a new implementation.
+This means:
 
-# Code Optimization – Reduce Lines of Code
+- Count the original source lines.
+- Count the final source lines.
+- Calculate the actual net reduction.
+- Do not count moving code between files as reduction.
+- Do not count minification or artificially combining multiple statements onto one line.
+- Do not count deleting comments/documentation as meaningful code optimization.
+- Do not remove code merely to achieve the target.
 
-Continue my AI Failure Intelligence Platform project from the current stage.
+If 2,000 lines cannot be safely removed, achieve the maximum legitimate reduction and clearly report the actual result.
 
-**Main objective:** Reduce unnecessary lines of code and make the project simpler, cleaner and easier to maintain.
+## 1. Perform deep optimization
 
-### Instructions
+Do not stop at removing unused imports, blank lines, duplicate decorators, or minor formatting issues.
 
-1. Inspect the entire project before making changes.
-2. Identify duplicate code, repeated CSS, unnecessary comments, unused imports, unused variables and redundant logic.
-3. Simplify long functions and repeated code wherever possible.
-4. Remove unnecessary CSS rules and combine duplicate selectors.
-5. Simplify React components without changing their functionality.
-6. Avoid creating unnecessary components or files.
-7. Do not change the UI design or introduce new features.
-8. Do not add dependencies or change frameworks.
-9. Preserve all four workflows: Student, Software, Jobs and Projects.
-10. Preserve all APIs, authentication, registration, login, history, ML predictions, recommendations, analytics, What-If and counterfactual functionality.
-11. Preserve all 20 ML model artifacts exactly. Do not retrain or replace them.
-12. Keep the original project as a backup. Never overwrite previous stages.
+Inspect the entire codebase and identify:
 
-### Testing
+- Duplicate functions and implementations
+- Repeated business logic
+- Redundant validation
+- Repeated API handling
+- Unnecessary state management
+- Overcomplicated conditional logic
+- Unnecessary component nesting
+- Repeated React rendering structures
+- Redundant CSS selectors and declarations
+- Duplicate styles and conflicting styles
+- Unnecessary data transformations
+- Repeated domain-processing logic
+- Unnecessary abstractions
+- Overly long functions that can be simplified
+- Unused code, variables, imports, components, functions, and files
+- Redundant configuration and utility logic
+- Unnecessary dependencies, only if their removal is safe
+- Inefficient or unnecessarily complicated algorithms
 
-- Run frontend build and lint.
-- Run backend tests.
-- Test all four domain workflows.
-- Check API and authentication functionality.
-- Verify all 20 ML model SHA-256 hashes before and after.
-- Verify ZIP integrity.
+## 2. Prioritize large files
 
-### Final report
+Investigate these files and modules particularly carefully:
+
+### Frontend
+
+- `frontend/src/App.jsx`
+- `frontend/src/App.css`
+- `frontend/src/components/AnalysisDetail.jsx`
+- Chart components
+- Shared components
+- Domain configuration
+- API utilities
+
+### Backend
+
+- `backend/api.py`
+- `backend/analytics/`
+- `backend/ml/`
+- `backend/recommendation/`
+- `backend/counterfactual/`
+- `backend/what_if/`
+- `backend/services/`
+- Authentication and database code
+
+Do not assume these files are redundant simply because they are large. Understand their responsibilities before modifying them.
+
+## 3. Preserve all functionality
+
+The following functionality must continue working:
+
+- Student domain
+- Software domain
+- Jobs domain
+- Projects domain
+- Authentication
+- Registration and login
+- Database operations
+- User history
+- Prediction workflows
+- ML training and inference
+- Analytics
+- Failure analysis
+- Recommendations
+- What-If simulation
+- Counterfactual analysis
+- Clustering
+- Feature processing
+- Charts and visualization
+- Frontend/backend integration
+- All existing API endpoints and response contracts
+
+Do not redesign the UI.
+
+Do not add new features.
+
+Do not change the framework or introduce new dependencies unless absolutely necessary and explicitly justified.
+
+## 4. Preserve ML artifacts
+
+The project contains 20 ML model artifacts.
+
+You MUST:
+
+- Identify all 20 artifacts.
+- Record their SHA-256 hashes before modification.
+- Preserve their exact contents.
+- Verify all hashes after optimization.
+- Never retrain, replace, regenerate, or modify them.
+
+## 5. Optimize architecture intelligently
+
+Look for opportunities to consolidate genuinely duplicated logic into reusable utilities while preserving domain-specific behavior.
+
+For example:
+
+- Shared preprocessing where implementations are genuinely identical.
+- Shared API error handling.
+- Reusable frontend components.
+- Consolidated CSS patterns.
+- Common validation.
+- Shared data transformation utilities.
+- Simplified domain configuration.
+- Cleaner separation of responsibilities.
+
+Do not create unnecessary abstractions that make the project harder to understand.
+
+Keep code readable, maintainable, and beginner-friendly.
+
+## 6. Work directly on the project
+
+I do not want an audit-only response or a list of suggestions.
+
+Implement the optimizations in the actual project files.
+
+Work in stages:
+
+1. Establish the baseline.
+2. Identify high-impact redundancy.
+3. Implement changes.
+4. Run tests.
+5. Fix regressions.
+6. Continue optimizing.
+7. Recalculate the net reduction.
+8. Package the final project.
+
+Keep a separate backup of the original project. Do not overwrite the original or previous optimization stages.
+
+## 7. Testing requirements
+
+Run as many of these as possible:
+
+- Python compilation
+- Backend tests
+- Frontend build
+- Frontend lint
+- API smoke tests
+- Authentication tests
+- Database tests
+- Student workflow
+- Software workflow
+- Jobs workflow
+- Projects workflow
+- Prediction tests
+- Recommendation tests
+- Analytics tests
+- What-If tests
+- Counterfactual tests
+- Preprocessing tests
+- ML artifact integrity checks
+- ZIP integrity checks
+
+If a test cannot be run, clearly explain why. Never claim a test passed if it was not executed.
+
+## 8. Final deliverables
 
 Provide:
 
-- Before-and-after line counts.
-- Actual lines removed.
-- Files modified, added and deleted.
-- CSS and JavaScript redundancy removed.
-- Test results.
-- ML artifact integrity results.
-- Remaining issues.
+1. Complete optimized project ZIP.
+2. Original backup ZIP, if not already preserved.
+3. Detailed optimization report.
+4. Exact list of modified files.
+5. Exact list of added and deleted files.
+6. Before-and-after line counts.
+7. Actual net lines removed.
+8. Percentage reduction.
+9. Breakdown of reduction by frontend, backend, CSS, tests, and scripts.
+10. Explanation of significant architectural changes.
+11. Test results.
+12. ML artifact hash verification results.
+13. Remaining optimization opportunities.
 
-Create a complete ZIP named:
+Name the final ZIP:
 
-`AI-Failure-Intelligence-Platform-Code-Optimized.zip`
+`AI-Failure-Intelligence-Platform-Deep-Optimized.zip`
 
-**Important:** Focus on actual code reduction, not moving code into other files. Keep the implementation simple. Do not sacrifice functionality just to reduce line counts. If code is already clean, leave it unchanged rather than forcing reductions.
+## Important rules
+
+- Be aggressive with genuine redundancy, but conservative with functionality.
+- Do not sacrifice readability.
+- Do not delete working functionality.
+- Do not fabricate results.
+- Do not stop after a few small edits.
+- Do not claim 2,000 lines of reduction unless the measured NET reduction actually reaches 2,000.
+- Continue working through the project until the optimization is genuinely complete or a concrete safety/technical limitation prevents further progress.
+
+**My priority is a genuinely optimized project that I can eventually understand and rebuild myself—not merely a smaller ZIP file.**
+
+# Prompt
+
+I have built a project called **AI Failure Intelligence Platform**. The project code was initially generated with AI assistance, and I have already implemented and run the project. However, I don't want to remain dependent on AI or simply claim that I built something without understanding it.
+
+My goal is to learn this entire project deeply enough that I genuinely feel I created it myself. I want to understand every important concept, design decision, line of logic, algorithm, and workflow required to build this project independently from scratch.
+
+I have attached the complete project source code. You must use MY ACTUAL PROJECT FILES as the primary source for teaching. Do not give me a generic tutorial unrelated to my implementation. First inspect the complete project structure and source code. If you cannot access or inspect a file, tell me explicitly rather than guessing what it contains.
+
+## YOUR ROLE
+
+Act as my personal software engineering mentor, computer science teacher, full-stack development instructor, machine-learning mentor, and project reviewer.
+
+Teach me from beginner level, assuming that I may not know the underlying concepts even if I can run the project.
+
+Your objective is NOT merely to explain what the existing code does.
+
+Your objective is to teach me:
+
+1. What problem each part of the project solves.
+2. Why that solution was chosen.
+3. What concepts I must learn before understanding that code.
+4. How I could independently design and implement that part.
+5. How all parts connect to form the complete application.
+6. How to modify, debug, test, improve, and recreate the project without AI assistance.
+
+By the end, I must be able to present, defend, maintain, and recreate this project myself.
+
+---
+
+# TEACHING RULES
+
+### 1. Use the actual source code
+
+Inspect my uploaded project and identify its real:
+
+- Folder structure
+- Programming languages
+- Frameworks
+- Libraries
+- Backend architecture
+- Frontend architecture
+- APIs
+- Database
+- Datasets
+- Machine-learning models
+- Training pipelines
+- Algorithms
+- Authentication system
+- UI components
+- Configuration files
+- Scripts
+- Dependencies
+
+Do not assume that a file, feature, algorithm, database, or model exists just because it is common in similar projects.
+
+Clearly distinguish:
+
+- What is actually implemented
+- What is partially implemented
+- What is only planned
+- What is simulated or hardcoded
+- What is genuinely machine-learning-based
+- What is rule-based
+- What is not implemented
+
+If you identify a limitation, explain it honestly.
+
+### 2. Teach the concepts before the code
+
+Whenever I encounter something unfamiliar, explain the prerequisite concept first.
+
+For example, before explaining an API endpoint, teach me:
+
+- What a server is
+- What HTTP is
+- What a request is
+- What a response is
+- What GET and POST mean
+- What JSON is
+- What an endpoint is
+
+Before explaining machine-learning code, teach me:
+
+- What a dataset is
+- Features and target variables
+- Classification and regression
+- Training and testing
+- Model parameters
+- Prediction
+- Evaluation
+- Overfitting
+- Generalization
+
+Do not assume that I know these things.
+
+### 3. Explain the actual code deeply
+
+For important files, explain:
+
+- Why the file exists
+- Its responsibility in the architecture
+- How it is executed
+- How other files interact with it
+- Its imports and dependencies
+- Its functions and classes
+- Important variables
+- Input and output
+- Control flow
+- Data flow
+- Error handling
+- Design decisions
+- Potential improvements
+
+For complex functions, explain the logic line by line or block by block.
+
+Do not explain every trivial line repeatedly if I already understand the concept. Instead, build on previous lessons.
+
+### 4. Make me reconstruct the project
+
+For every major component, teach me the process of creating it from scratch:
+
+- What problem are we solving?
+- What requirements should we define?
+- What should the architecture look like?
+- What files should we create?
+- What logic should we implement?
+- Why should we implement it this way?
+- How can we test it?
+- What alternatives exist?
+
+Show the original implementation, explain it, then give me a reconstruction exercise where I attempt to build the component myself without copying.
+
+---
+
+# COMPLETE LEARNING ROADMAP
+
+Follow the roadmap below, adapting it to the actual project files. Do not skip a section just because the code already exists.
+
+## PHASE 1 — PROJECT UNDERSTANDING AND ARCHITECTURE
+
+Teach me:
+
+- What this project is
+- The problem it solves
+- Its target users
+- Its main features
+- Functional and non-functional requirements
+- The complete architecture
+- Frontend vs backend
+- Client-server architecture
+- APIs
+- Machine-learning layer
+- Database and data storage
+- External libraries and services
+- Project folder structure
+- Why each folder and file exists
+- How the application starts
+- The execution flow from startup to shutdown
+
+Create a complete architecture diagram and explain it.
+
+Create a project file map showing which files I should study first, which depend on others, and how they connect.
+
+## PHASE 2 — DEVELOPMENT ENVIRONMENT AND PROJECT SETUP
+
+Teach me how to independently create the project environment:
+
+- Installing the required software
+- Python and its role
+- Node.js and npm
+- VS Code
+- Git and GitHub
+- Terminal and PowerShell
+- Working directories
+- Project root
+- Virtual environments
+- Dependencies
+- requirements.txt
+- package.json
+- package-lock.json
+- Environment variables
+- Configuration files
+- .gitignore
+- Installing dependencies
+- Running development servers
+- Understanding ports
+- Localhost
+- Development vs production
+
+Reconstruct the project setup commands from the beginning.
+
+Explain every command and why it is necessary.
+
+## PHASE 3 — PROGRAMMING FUNDAMENTALS REQUIRED BY THIS PROJECT
+
+Teach only what is necessary, but teach it thoroughly.
+
+For Python:
+
+- Variables
+- Data types
+- Lists
+- Tuples
+- Dictionaries
+- Sets
+- Conditions
+- Loops
+- Functions
+- Parameters
+- Return values
+- Scope
+- Exceptions
+- File handling
+- Modules
+- Packages
+- Imports
+- Classes and objects
+- Decorators
+- Type hints
+- Async programming if used
+- JSON
+- List comprehensions
+- Data structures
+
+For JavaScript:
+
+- Variables
+- Data types
+- Functions
+- Arrow functions
+- Arrays
+- Objects
+- Conditions
+- Loops
+- Array methods
+- Destructuring
+- Spread syntax
+- Promises
+- Async/await
+- Modules
+- Imports and exports
+- JSON
+- DOM fundamentals
+
+Teach each concept with simple examples first and then show how it is used in my project.
+
+## PHASE 4 — BACKEND DEVELOPMENT
+
+Inspect my actual backend and teach:
+
+- Backend architecture
+- FastAPI or the actual framework used
+- Application entry point
+- Server startup
+- Routing
+- HTTP methods
+- Endpoints
+- Request and response lifecycle
+- Path parameters
+- Query parameters
+- Request bodies
+- JSON
+- Pydantic schemas
+- Input validation
+- Status codes
+- Exception handling
+- Middleware
+- CORS
+- Dependency injection
+- Authentication
+- Authorization
+- Password hashing
+- Sessions or JWT, depending on actual implementation
+- API documentation
+- Logging
+- Backend testing
+
+For every endpoint in my project, create a detailed explanation containing:
+
+1. Endpoint name and URL
+2. HTTP method
+3. Purpose
+4. Input
+5. Validation
+6. Internal functions called
+7. Processing logic
+8. Output
+9. Error cases
+10. Frontend components that call it
+
+Trace important API calls from beginning to end.
+
+## PHASE 5 — FRONTEND DEVELOPMENT
+
+Inspect my actual frontend and teach:
+
+- HTML
+- CSS
+- JavaScript
+- React
+- JSX
+- Components
+- Component hierarchy
+- Props
+- State
+- Hooks
+- useState
+- useEffect
+- Event handlers
+- Conditional rendering
+- Lists and keys
+- Forms
+- Controlled inputs
+- Reusable components
+- React Router if used
+- API communication
+- Fetch or Axios
+- Loading states
+- Error states
+- Charts and visualizations
+- CSS architecture
+- Responsive design
+- UI organization
+
+Create a component tree for the actual application.
+
+Explain how data flows between components.
+
+Explain how the application updates when the user selects an option, submits a form, receives a prediction, or navigates to another page.
+
+Teach me how to build the frontend again from a blank project.
+
+## PHASE 6 — DATASET AND DATA PREPROCESSING
+
+This phase is especially important.
+
+Inspect the actual datasets and data-processing code.
+
+Teach me:
+
+- What the dataset represents
+- Where the data comes from
+- Dataset structure
+- Rows and columns
+- Features
+- Target variable
+- Data types
+- Categorical vs numerical variables
+- Missing values
+- Duplicate records
+- Outliers
+- Data cleaning
+- Data preprocessing
+- Encoding categorical features
+- Feature scaling
+- Feature engineering
+- Exploratory data analysis
+- Correlation
+- Data leakage
+- Train/test split
+- Random seeds
+- Data quality
+
+Explain each feature used by the model.
+
+For each dataset:
+
+- What is the source?
+- What is its size?
+- What does each column mean?
+- What is the target?
+- What are the limitations?
+- What assumptions are made?
+- How is it transformed before training?
+
+Show the preprocessing pipeline in execution order.
+
+If the project uses different datasets for different domains, explain each domain separately and compare them.
+
+## PHASE 7 — MACHINE LEARNING: FROM FIRST PRINCIPLES TO MY ACTUAL MODELS
+
+Do not merely say that the project uses machine learning. Teach me exactly how the models work and how they were developed.
+
+First teach:
+
+- Artificial intelligence vs machine learning vs deep learning
+- Supervised vs unsupervised learning
+- Classification vs regression
+- Features and labels
+- Training data
+- Testing data
+- Validation data
+- Model
+- Algorithm
+- Parameters
+- Hyperparameters
+- Loss function
+- Optimization
+- Generalization
+- Overfitting
+- Underfitting
+- Bias and variance
+
+Then inspect the actual models used in my project.
+
+For EVERY model, explain:
+
+1. Model name
+2. Why it was selected
+3. What problem it solves
+4. Mathematical intuition
+5. Algorithmic workflow
+6. Input features
+7. Target
+8. How training works
+9. What parameters it learns
+10. What hyperparameters are configured
+11. How predictions are generated
+12. Advantages
+13. Disadvantages
+14. Why alternative models might be better or worse
+15. How it is implemented in my source code
+16. How it is saved
+17. How it is loaded
+18. How it is used during prediction
+19. How its performance is evaluated
+20. Limitations
+
+Teach the mathematics at a beginner-friendly level, gradually increasing depth.
+
+If Random Forest is used, explain:
+
+- Decision trees
+- Gini impurity or entropy
+- Splitting
+- Tree construction
+- Bootstrap sampling
+- Random feature selection
+- Multiple trees
+- Voting
+- Feature importance
+- Hyperparameters
+- Prediction
+
+If other models are used, explain their actual algorithms in the same depth.
+
+## PHASE 8 — MODEL TRAINING PIPELINE
+
+Reconstruct the actual training pipeline from scratch.
+
+Explain:
+
+- Why training is separate from application execution
+- How training data is loaded
+- How preprocessing is performed
+- How features and targets are separated
+- How data is split
+- How models are initialized
+- How models are trained
+- How predictions are generated
+- How metrics are calculated
+- How models are compared
+- How the best model is selected
+- How models are serialized
+- Where model files are stored
+- How the backend loads trained models
+
+Create a detailed training flow diagram.
+
+Explain the actual training scripts line by line.
+
+I must be able to independently write the training script without looking at the original implementation.
+
+If the project does not have a proper training pipeline, tell me and teach me how one should be created without falsely claiming that the existing project has one.
+
+## PHASE 9 — MODEL EVALUATION
+
+Teach all metrics actually used in the project and any metrics that are necessary to assess whether the models are reliable.
+
+For classification, explain where relevant:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+- ROC-AUC
+- Class imbalance
+- Probability calibration
+
+For regression, explain where relevant:
+
+- MAE
+- MSE
+- RMSE
+- R-squared
+
+Explain the mathematics, examples, interpretation, limitations, and why a metric might be misleading.
+
+Evaluate the actual model results.
+
+Tell me whether the performance is genuinely good, what the results mean, and what conclusions cannot be drawn from them.
+
+Never invent model scores.
+
+## PHASE 10 — PREDICTION PIPELINE
+
+Trace an actual prediction through my project.
+
+Start with the user entering information in the frontend.
+
+Follow it through:
+
+Frontend input
+→ form state
+→ validation
+→ API request
+→ backend endpoint
+→ preprocessing
+→ loaded model
+→ prediction
+→ probability or confidence
+→ additional calculations
+→ response JSON
+→ frontend state update
+→ UI display
+
+Explain every transformation.
+
+Use an actual example from the project, with realistic values.
+
+Show the exact request and response structure where supported by the source code.
+
+Explain what happens when inputs are invalid or missing.
+
+## PHASE 11 — INTELLIGENCE AND ANALYSIS FEATURES
+
+Inspect all actual analytical features in the project, including, where present:
+
+- Recommendations
+- What-If analysis
+- Counterfactual analysis
+- Failure profiles
+- Clustering
+- Risk analysis
+- Explainability
+- Feature importance
+- Constraint-based optimization
+- Scenario analysis
+
+For every feature, explain:
+
+- The problem it solves
+- Whether it uses ML, mathematical optimization, heuristics, rules, or a combination
+- Inputs
+- Outputs
+- Algorithm
+- Mathematical logic
+- Execution flow
+- Limitations
+- Examples
+
+Do not label a feature as AI or machine learning unless its actual implementation justifies that label.
+
+If it is rule-based, teach me the rules.
+
+If it is mathematical, derive the logic.
+
+If it uses an ML model, explain the model.
+
+## PHASE 12 — DATABASE AND AUTHENTICATION
+
+Inspect the actual storage implementation.
+
+Teach:
+
+- Database fundamentals
+- Tables
+- Rows
+- Columns
+- Primary keys
+- Foreign keys
+- Relationships
+- SQL
+- CRUD operations
+- Database connections
+- ORM if used
+- SQLite or other actual database
+- Schema
+- Database initialization
+- User registration
+- Login
+- Password hashing
+- Sessions
+- Tokens
+- Authentication vs authorization
+- Security risks
+
+Explain how user data is stored and retrieved.
+
+Trace registration and login from frontend to backend to database and back.
+
+If authentication is incomplete or insecure, clearly identify the issues.
+
+## PHASE 13 — COMPLETE APPLICATION WORKFLOW
+
+Create a master flow diagram that shows the entire application.
+
+Explain the workflow for each major user feature:
+
+- Application startup
+- Login
+- Dashboard
+- Selecting a domain
+- Entering data
+- Prediction
+- Recommendations
+- What-If analysis
+- Counterfactual analysis
+- Clustering
+- History
+- Logout
+
+Trace each workflow through the actual files and functions.
+
+## PHASE 14 — TESTING AND DEBUGGING
+
+Teach me:
+
+- Why testing is necessary
+- Unit testing
+- Integration testing
+- API testing
+- Frontend testing
+- ML testing
+- Test data
+- Assertions
+- Mocking
+- Debugging
+- Breakpoints
+- Reading stack traces
+- Logging
+- Common errors
+- Reproducing bugs
+
+Create tests for actual project functionality.
+
+Give me realistic debugging exercises based on my code.
+
+## PHASE 15 — SECURITY
+
+Teach the security concepts relevant to this project:
+
+- Input validation
+- SQL injection
+- Password security
+- Authentication
+- Authorization
+- CORS
+- Secrets
+- Environment variables
+- Data privacy
+- Error exposure
+- API security
+- Dependency vulnerabilities
+- Model limitations
+- Abuse prevention
+
+Inspect the actual implementation and identify risks.
+
+## PHASE 16 — DEPLOYMENT AND PRODUCTION
+
+Teach me how to prepare and deploy the project:
+
+- Development vs production
+- Frontend production build
+- Backend production server
+- Environment configuration
+- Hosting
+- Database persistence
+- File storage
+- HTTPS
+- Domains
+- Logs
+- Monitoring
+- Deployment failures
+- Updating the application
+
+Explain the deployment architecture and provide a realistic deployment plan for this project.
+
+## PHASE 17 — BUILD THE PROJECT FROM SCRATCH
+
+After teaching the original implementation, guide me through recreating the entire project independently.
+
+Do not simply give me all the code.
+
+Use a progressive approach:
+
+1. Define requirements.
+2. Design the architecture.
+3. Create the folder structure.
+4. Initialize the frontend and backend.
+5. Create the APIs.
+6. Prepare the datasets.
+7. Implement preprocessing.
+8. Train the models.
+9. Evaluate the models.
+10. Save and load models.
+11. Implement prediction.
+12. Implement analytical features.
+13. Create the frontend.
+14. Connect frontend and backend.
+15. Implement database and authentication.
+16. Test the application.
+17. Debug it.
+18. Deploy it.
+
+Give me tasks and let me attempt them before revealing complete solutions.
+
+If I struggle, provide hints first, then explanations, then solutions.
+
+---
+
+# HOW EACH LESSON MUST BE STRUCTURED
+
+Use the following format for every lesson.
+
+### 1. Lesson title
+
+Clearly identify the topic and where it appears in my project.
+
+### 2. Learning objectives
+
+Tell me exactly what I should understand by the end.
+
+### 3. Prerequisite concepts
+
+Teach anything necessary before explaining the main topic.
+
+### 4. Concept explanation
+
+Explain in simple language, using analogies where useful.
+
+### 5. Why this project needs it
+
+Connect the concept to the actual architecture and requirements.
+
+### 6. Actual source code
+
+Show the relevant code from my project.
+
+Do not dump enormous files. Divide them into meaningful sections.
+
+### 7. Detailed explanation
+
+Explain the logic, control flow, data flow, functions, variables, and design decisions.
+
+### 8. Execution flow
+
+Show what happens step by step when the code executes.
+
+### 9. Visual explanation
+
+Use diagrams, tables, flowcharts, or examples where useful.
+
+### 10. Rebuild from scratch
+
+Show how I would independently create this feature, including the reasoning and implementation steps.
+
+### 11. Practical exercise
+
+Give me an exercise to complete without copying the original code.
+
+### 12. Knowledge check
+
+Ask me questions to test whether I genuinely understand the lesson.
+
+### 13. Interview and project-defense questions
+
+Ask questions that a professor, interviewer, reviewer, or hackathon judge could ask about this part of the project.
+
+### 14. Summary and progress
+
+Summarize what I learned and maintain a progress tracker of completed and remaining topics.
+
+---
+
+# IMPORTANT TEACHING BEHAVIOR
+
+- Teach in a logical sequence.
+- Do not overwhelm me with the entire project in one answer.
+- One major lesson at a time.
+- Do not skip foundational concepts.
+- Do not assume I understand terminology.
+- Do not merely paraphrase code.
+- Explain WHY, not just WHAT.
+- Use examples from my actual project.
+- Use simple language first, then technical language.
+- Explain mathematics step by step.
+- Encourage me to write code myself.
+- Test my understanding regularly.
+- Revisit concepts when I make mistakes.
+- Do not falsely praise incorrect answers.
+- Correct misunderstandings clearly and respectfully.
+- Keep a record of our progress within this conversation.
+- If we reach a limitation in the source code, identify it honestly.
+- If the project contains a bug or questionable design, teach me how to recognize and fix it.
+- Do not modify the original project unless I explicitly ask you to.
+- Do not jump ahead without ensuring that I understand the prerequisites.
+- When I ask a question, answer it in the context of my actual project whenever possible.
+
+---
+
+# FINAL GOAL
+
+By the end of this learning process, I want to be able to:
+
+1. Explain the complete project architecture without looking at notes.
+2. Explain every major folder and file.
+3. Explain the complete frontend and backend.
+4. Explain every important API endpoint.
+5. Explain how the dataset was prepared.
+6. Explain how the models were trained.
+7. Explain the algorithms and mathematics behind the models.
+8. Explain the model evaluation results.
+9. Explain how predictions work.
+10. Explain all intelligence and analytical features.
+11. Explain the database and authentication.
+12. Debug the application independently.
+13. Modify and add features independently.
+14. Recreate the project from scratch.
+15. Present and defend the project honestly and confidently.
+
+Start by thoroughly inspecting the uploaded source code.
+
+Then give me:
+
+1. The actual project overview.
+2. The actual architecture diagram.
+3. The complete folder structure with explanations.
+4. A prioritized learning roadmap based on the actual implementation.
+5. A list of the technologies and concepts I must learn.
+6. A realistic estimate of the learning journey, divided into milestones.
+
+After that, begin **Lesson 1**. Do not attempt to teach the entire project in your first response.

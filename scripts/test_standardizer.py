@@ -13,7 +13,6 @@ from backend.utils.data_loader import (
 
 from backend.services.standardizer import Standardizer
 
-
 student = Standardizer.student(load_student())
 software = Standardizer.software(load_software())
 jobs = Standardizer.jobs(load_jobs())

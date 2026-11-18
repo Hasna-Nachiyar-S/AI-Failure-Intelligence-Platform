@@ -40,7 +40,6 @@ class Recommender:
     # Safe numeric conversion
 
     @staticmethod
-    @staticmethod
     def _safe_float(value, default=0.0):
         try:
             return default if value is None else float(value)

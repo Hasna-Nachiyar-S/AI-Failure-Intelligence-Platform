@@ -21,9 +21,7 @@ from backend.ml.domain_model_manager import DomainModelManager
 from backend.recommendation.recommender import Recommender
 from backend.what_if.simulator import WhatIfSimulator
 
-
 from scripts.domain_cases import CASES
-
 
 def main():
     manager = DomainModelManager()
@@ -75,7 +73,6 @@ def main():
         )
 
     print("All four domains passed the production smoke test.")
-
 
 if __name__ == "__main__":
     main()

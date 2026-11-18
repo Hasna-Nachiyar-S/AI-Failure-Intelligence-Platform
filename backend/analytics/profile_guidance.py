@@ -5,7 +5,6 @@ from typing import Any
 from backend.domain_config import normalize_domain
 from backend.counterfactual.constraint_engine import DomainConstraintEngine
 
-
 class ProfileGuidanceEngine:
     actionable_features = {
         domain: list(config["actionable"])

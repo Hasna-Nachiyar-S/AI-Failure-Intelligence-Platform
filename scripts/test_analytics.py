@@ -12,7 +12,6 @@ from backend.utils.data_loader import (
     load_projects,
 )
 
-
 datasets = {
     "Student": load_student(),
     "Software": load_software(),

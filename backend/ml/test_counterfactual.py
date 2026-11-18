@@ -2,22 +2,15 @@ import joblib
 
 from backend.ml.counterfactual_engine import CounterfactualEngine
 
-
 MODEL_PATH = "backend/ml/models/student_optimized_rf.pkl"
 
-
-# ---------------------------------------------------------
 # LOAD SAVED MODEL BUNDLE
-# ---------------------------------------------------------
 
 model_bundle = joblib.load(MODEL_PATH)
 
 model = model_bundle["model"]
 
-
-# ---------------------------------------------------------
 # DISPLAY MODEL INFORMATION
-# ---------------------------------------------------------
 
 print("=" * 70)
 print("COUNTERFACTUAL ENGINE TEST")
@@ -29,10 +22,7 @@ print(f"Model: {type(model).__name__}")
 
 print()
 
-
-# ---------------------------------------------------------
 # STUDENT TEST CASE
-# ---------------------------------------------------------
 
 student_case = {
     "absences": 30,
@@ -42,7 +32,6 @@ student_case = {
     "G2": 6,
 }
 
-
 print("Original Student Case")
 print("-" * 70)
 
@@ -51,27 +40,18 @@ for feature, value in student_case.items():
 
 print()
 
-
-# ---------------------------------------------------------
 # CREATE ENGINE
-# ---------------------------------------------------------
 
 engine = CounterfactualEngine(
     model=model,
     domain="Student",
 )
 
-
-# ---------------------------------------------------------
 # GENERATE COUNTERFACTUALS
-# ---------------------------------------------------------
 
 result = engine.generate(student_case)
 
-
-# ---------------------------------------------------------
 # ORIGINAL PREDICTION
-# ---------------------------------------------------------
 
 print("Original Prediction")
 print("-" * 70)
@@ -87,10 +67,7 @@ print(
 
 print()
 
-
-# ---------------------------------------------------------
 # BEST INTERVENTION
-# ---------------------------------------------------------
 
 print("Best Intervention")
 print("-" * 70)
@@ -142,10 +119,7 @@ else:
 
 print()
 
-
-# ---------------------------------------------------------
 # ALL INTERVENTIONS
-# ---------------------------------------------------------
 
 print("All Tested Interventions")
 print("-" * 70)
@@ -171,7 +145,6 @@ else:
             f"Risk reduction: "
             f"{intervention['risk_reduction']:.4f}"
         )
-
 
 print()
 print("=" * 70)

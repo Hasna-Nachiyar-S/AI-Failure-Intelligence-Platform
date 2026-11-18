@@ -7,9 +7,7 @@ import pandas as pd
 
 from backend.domain_config import DOMAIN_DATASETS, normalize_domain
 
-
 DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data"))
-
 
 class CandidateSampler:
     DATA_FILES = {

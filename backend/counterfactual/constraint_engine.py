@@ -4,7 +4,6 @@ from typing import Any, Dict, List, Tuple
 
 from backend.domain_config import normalize_domain
 
-
 class DomainConstraintEngine:
     """Central source of truth for actionable features and value constraints."""
 

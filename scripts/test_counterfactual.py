@@ -7,33 +7,26 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from backend.counterfactual.generator import CounterfactualGenerator
 from scripts.domain_cases import CASES
 
-
 def main():
 
     print("=" * 60)
     print("COUNTERFACTUAL FAILURE PREVENTION TEST")
     print("=" * 60)
 
-    # ---------------------------------------------------------
     # Create generator
-    # ---------------------------------------------------------
 
     generator = CounterfactualGenerator(
         model_dir="models"
     )
 
-    # ---------------------------------------------------------
     # Test input
-    # ---------------------------------------------------------
 
     test_input = CASES["Student"]
 
     print("\nOriginal input:")
     print(test_input)
 
-    # ---------------------------------------------------------
     # Original prediction
-    # ---------------------------------------------------------
 
     original_prediction = generator.predict(
         test_input
@@ -42,18 +35,14 @@ def main():
     print("\nOriginal prediction:")
     print(original_prediction)
 
-    # ---------------------------------------------------------
     # Generate counterfactuals
-    # ---------------------------------------------------------
 
     result = generator.generate(
         test_input,
         desired_prediction="Passed"
     )
 
-    # ---------------------------------------------------------
     # Counterfactual scenarios
-    # ---------------------------------------------------------
 
     print("\nCounterfactuals:")
 
@@ -89,9 +78,7 @@ def main():
                 scenario["probability"]
             )
 
-    # ---------------------------------------------------------
     # Minimum effective change
-    # ---------------------------------------------------------
 
     print("\n" + "-" * 60)
     print("MINIMUM EFFECTIVE CHANGE")
@@ -127,9 +114,7 @@ def main():
             "No minimum effective change found."
         )
 
-    # ---------------------------------------------------------
     # Highest confidence scenario
-    # ---------------------------------------------------------
 
     print("\n" + "-" * 60)
     print("HIGHEST-CONFIDENCE SCENARIO")
@@ -165,9 +150,7 @@ def main():
             "No high-confidence scenario found."
         )
 
-    # ---------------------------------------------------------
     # Recommended changes
-    # ---------------------------------------------------------
 
     print("\n" + "-" * 60)
     print("RECOMMENDED CHANGES")
@@ -192,7 +175,6 @@ def main():
     print("\n" + "=" * 60)
     print("COUNTERFACTUAL TEST COMPLETED")
     print("=" * 60)
-
 
 if __name__ == "__main__":
     main()
